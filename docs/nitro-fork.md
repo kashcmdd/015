@@ -52,7 +52,10 @@ colors so the fork can eventually disappear.
 
 ## PWA / phone note
 
-The web app is installable via the manifest. Phone share-target/file upload
-directly from the OS share sheet still needs a service worker (or an iOS
-Shortcut hitting the upload API); use `scripts/nitro-share.py` as the CLI/API
-reference in the meantime.
+The web app is installable via the manifest (`front/public/manifest.webmanifest`)
+and registers a small service worker (`front/public/sw.js`) that implements the
+Android/Chrome Web Share Target: sharing files or text to the installed `nitro`
+PWA stores the payload in Cache Storage, redirects to the upload/text page, and
+the page consumes it into the existing form. iOS does not support Web Share
+Target; use the installed PWA's upload sheet or add an iOS Shortcut against the
+API (use `scripts/nitro-share.py` as the request reference).

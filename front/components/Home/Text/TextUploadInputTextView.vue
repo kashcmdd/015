@@ -5,7 +5,14 @@ import showDrawer from '@/lib/showDrawer'
 import { h } from 'vue'
 import TextShareDrawer from '@/components/Drawer/TextShareDrawer.vue'
 import PickupShareBtn from '@/components/PickupShareBtn.vue'
+import { consumeShared } from '~/lib/shareTarget'
 const form = useFormContext()
+onMounted(async () => {
+    const shared = await consumeShared()
+    if (shared.text && !form.values.text) {
+        form.setFieldValue('text', shared.text)
+    }
+})
 const { t } = useI18n()
 
 const emit = defineEmits<{

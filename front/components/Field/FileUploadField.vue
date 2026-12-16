@@ -5,6 +5,7 @@ import type { RuleExpression } from 'vee-validate'
 import Button from '../ui/button/Button.vue'
 import { PlusIcon } from '@lucide/vue'
 import { isEmpty } from 'lodash-es'
+import { consumeShared } from '~/lib/shareTarget'
 
 const props = defineProps<{
     name: string
@@ -16,6 +17,13 @@ const { t } = useI18n()
 const filterOutSameFile = (files: File[] | undefined, targetFile: File[] | undefined) => {
     return files?.filter((file) => !targetFile?.some((r) => r?.name === file?.name && r?.type === file?.type && r?.size === file?.size)) || []
 }
+
+onMounted(async () => {
+    const shared = await consumeShared()
+    if (shared.files.length) {
+        setValue([...filterOutSameFile(value?.value, shared.files), ...shared.files])
+    }
+})
 
 useEventListener(document, 'paste', (evt: ClipboardEvent) => {
     const { files } = evt.clipboardData || {}
