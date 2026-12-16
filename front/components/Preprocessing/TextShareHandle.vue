@@ -39,6 +39,7 @@ const props = defineProps<{
                             { label: t('page.shareOptions.text.expireOptions.1hour'), value: 60 },
                             { label: t('page.shareOptions.text.expireOptions.1day'), value: 1440 },
                             { label: t('page.shareOptions.text.expireOptions.3days'), value: 4320 },
+                            { label: t('page.shareOptions.text.expireOptions.7days'), value: 10080 },
                         ]"
                     />
                     {{ t('page.shareOptions.text.expireAfter') }}

@@ -112,7 +112,8 @@
                     "5min": "5分",
                     "1hour": "1時間",
                     "1day": "1日",
-                    "3days": "3日"
+                    "3days": "3日",
+                    "7days": "7日"
                 }
             },
             "imageConvert": {
@@ -146,9 +147,19 @@
                     "removeMetadata": "メタデータを削除",
                     "compress": "画像を圧縮"
                 },
-                "resizeModes": { "fixed": "固定値", "percent": "割合で変更" },
-                "angles": { "90": "90°", "180": "180°", "270": "270°" },
-                "directions": { "horizontal": "Horizontal", "vertical": "Vertical" }
+                "resizeModes": {
+                    "fixed": "固定値",
+                    "percent": "割合で変更"
+                },
+                "angles": {
+                    "90": "90°",
+                    "180": "180°",
+                    "270": "270°"
+                },
+                "directions": {
+                    "horizontal": "Horizontal",
+                    "vertical": "Vertical"
+                }
             },
             "text": {
                 "title": "共有オプション",
@@ -168,7 +179,8 @@
                     "5min": "5分",
                     "1hour": "1時間",
                     "1day": "1日",
-                    "3days": "3日"
+                    "3days": "3日",
+                    "7days": "7日"
                 }
             },
             "notify": {

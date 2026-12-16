@@ -112,7 +112,8 @@
                     "5min": "5 minutes",
                     "1hour": "1 hour",
                     "1day": "1 day",
-                    "3days": "3 days"
+                    "3days": "3 days",
+                    "7days": "7 days"
                 }
             },
             "imageConvert": {
@@ -178,7 +179,8 @@
                     "5min": "5 minutes",
                     "1hour": "1 hour",
                     "1day": "1 day",
-                    "3days": "3 days"
+                    "3days": "3 days",
+                    "7days": "7 days"
                 }
             },
             "notify": {

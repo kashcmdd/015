@@ -50,7 +50,9 @@ func CreateShareInfo(c *echo.Context) error {
 	if err := c.Bind(r); err != nil {
 		return utils.HTTPErrorHandler(c, err)
 	}
-	if r.Config.ExpireAt < 1 {
+	// Cap share lifetime at 30 days so expired uploads are guaranteed to be cleaned up.
+	const maxShareExpireMinutes = 30 * 24 * 60
+	if r.Config.ExpireAt < 1 || r.Config.ExpireAt > maxShareExpireMinutes {
 		return utils.HTTPErrorHandler(c, ErrInvalidRequest)
 	}
 	ExpireTime := time.Now().Add(time.Duration(r.Config.ExpireAt) * time.Minute)

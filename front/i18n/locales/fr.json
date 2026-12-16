@@ -112,7 +112,8 @@
                     "5min": "5 minutes",
                     "1hour": "1 heure",
                     "1day": "1 jour",
-                    "3days": "3 jours"
+                    "3days": "3 jours",
+                    "7days": "7 jours"
                 }
             },
             "imageConvert": {
@@ -150,8 +151,15 @@
                     "fixed": "Valeur fixe",
                     "percent": "Redimensionner en pourcentage"
                 },
-                "angles": { "90": "90°", "180": "180°", "270": "270°" },
-                "directions": { "horizontal": "Horizontal", "vertical": "Vertical" }
+                "angles": {
+                    "90": "90°",
+                    "180": "180°",
+                    "270": "270°"
+                },
+                "directions": {
+                    "horizontal": "Horizontal",
+                    "vertical": "Vertical"
+                }
             },
             "text": {
                 "title": "Options de partage",
@@ -171,7 +179,8 @@
                     "5min": "5 minutes",
                     "1hour": "1 heure",
                     "1day": "1 jour",
-                    "3days": "3 jours"
+                    "3days": "3 jours",
+                    "7days": "7 jours"
                 }
             },
             "notify": {

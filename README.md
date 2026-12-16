@@ -191,6 +191,17 @@ Lefthook formats staged frontend and Go files on commit; Go formatting requires 
 - Document to Markdown conversion
 - Text translation/summarization
 
+## CLI helper
+
+`scripts/nitro-share.py` (Python 3 standard library only) uploads files or text and prints a share link:
+
+```bash
+python3 scripts/nitro-share.py --expires 60 --downloads 1 ./report.pdf
+python3 scripts/nitro-share.py --base http://127.0.0.1:8101 --text "hello" --password secret
+```
+
+`--expires` is in minutes (1–43200), `--pickup` generates a pickup code, and `--base` defaults to the deployed tailnet URL.
+
 ## 🤝 Contributing
 
 Welcome to submit Issues and Pull Requests to improve this project.
