@@ -58,9 +58,9 @@ const handleDownload = async (item: ImageProcessResultItem, index: number) => {
 
 <template>
     <div class="flex flex-col gap-1">
-        <header class="mb-2 flex items-center justify-between gap-4 border-b border-black/10 px-1 pb-4">
+        <header class="mb-2 flex items-center justify-between gap-4 border-b border-border px-1 pb-4">
             <div>
-                <h1 class="text-lg font-semibold tracking-tight">{{ t('page.result.imageProcess.title') }}</h1>
+                <h1 class="font-display text-2xl font-normal tracking-wide">{{ t('page.result.imageProcess.title') }}</h1>
                 <p class="mt-1 text-sm text-muted-foreground">共处理 {{ props.data.files.length }} 张图片</p>
             </div>
             <Button variant="outline" size="icon" aria-label="返回首页" title="返回首页" @click="goHome">
@@ -71,7 +71,7 @@ const handleDownload = async (item: ImageProcessResultItem, index: number) => {
         <section
             v-for="(item, index) in props.data.files"
             :key="item.current.id"
-            class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-black/10 px-1 py-3 last:border-b-0 sm:gap-4"
+            class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border px-1 py-3 last:border-b-0 sm:gap-4"
         >
             <div class="min-w-0">
                 <template v-if="item.original">
@@ -99,9 +99,9 @@ const handleDownload = async (item: ImageProcessResultItem, index: number) => {
                         class="rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
                         :class="
                             item.original && item.current.size > item.original.size
-                                ? 'bg-red-100 text-red-700'
+                                ? 'bg-destructive/10 text-destructive'
                                 : item.original && item.current.size < item.original.size
-                                  ? 'bg-green-100 text-green-700'
+                                  ? 'bg-primary/10 text-primary'
                                   : 'bg-muted text-muted-foreground'
                         "
                     >

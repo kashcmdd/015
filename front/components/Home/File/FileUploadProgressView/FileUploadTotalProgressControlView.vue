@@ -33,18 +33,18 @@ const totalUploadProgress = computed(() => {
 </script>
 
 <template>
-    <div class="rounded-xl col-span-4 md:col-span-1 bg-white/80 h-32 md:h-auto md:aspect-square flex flex-col gap-2 relative overflow-hidden">
+    <div class="rounded-lg col-span-4 md:col-span-1 bg-card border border-border h-32 md:h-auto md:aspect-square flex flex-col gap-2 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-full z-[0] flex flex-col justify-end">
-            <div class="w-full bg-green-100 border-t border-green-500" :style="`height: ${totalUploadProgress || 0}%`"></div>
+            <div class="w-full bg-primary/20 border-t border-primary" :style="`height: ${totalUploadProgress || 0}%`"></div>
         </div>
         <div class="flex flex-col gap-2 justify-between p-3 h-full relative z-[1]">
             <div class="flex flex-col gap-1">
                 <div class="text-xs opacity-70">{{ t('page.progress.file.totalUploadProgress') }}</div>
-                <div class="text-4xl font-bold">{{ (totalUploadProgress || 0).toFixed(1) }}%</div>
+                <div class="font-display text-4xl font-normal tabular-nums">{{ (totalUploadProgress || 0).toFixed(1) }}%</div>
             </div>
             <div class="flex flex-row gap-2">
                 <Button
-                    class="aspect-square hover:text-white p-0 bg-green-200 hover:bg-green-300 text-green-500"
+                    class="aspect-square p-0 border border-border bg-primary/10 text-primary hover:bg-primary/20"
                     :disabled="['start', 'disabled'].includes(totalTaskStatus)"
                     @click="
                         () => {
@@ -57,7 +57,7 @@ const totalUploadProgress = computed(() => {
                     <LucidePlay class="size-1/2" />
                 </Button>
                 <Button
-                    class="aspect-square hover:text-white p-0 bg-orange-200 hover:bg-orange-300 text-orange-500"
+                    class="aspect-square p-0 border border-border bg-[#d9a45c]/10 text-[#d9a45c] hover:bg-[#d9a45c]/20"
                     :disabled="['pause', 'disabled'].includes(totalTaskStatus)"
                     @click="
                         () => {

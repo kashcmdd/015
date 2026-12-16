@@ -296,13 +296,13 @@ const handleShowSpeedInfo = () => {
     <BaseCard class="grid grid-cols-4 gap-5">
         <FileUploadTotalSpeedView :speedChartData="speedChartData" />
         <FileUploadTotalProgressControlView :uploadfiles="uploadfiles" />
-        <div class="col-span-4 flex flex-col bg-white/80 rounded-xl p-3 text-md gap-5">
-            <div class="flex flex-row gap-2 items-center">
+        <div class="col-span-4 flex flex-col bg-card border border-border rounded-lg p-3 text-md gap-5">
+            <div class="flex flex-row gap-2 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                 <LucideFolders class="size-4" />
                 {{ t('page.progress.file.fileList') }}
             </div>
             <div class="flex flex-col -mx-3 text-sm">
-                <div class="grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 border-b border-black/20 pb-2 px-3">
+                <div class="grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 border-b border-border pb-2 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
                     <div>{{ t('page.progress.file.fileName') }}</div>
                     <div>{{ t('page.progress.file.fileSize') }}</div>
                     <div @click="handleShowSpeedInfo" class="flex flex-row gap-1 items-center">
@@ -314,8 +314,8 @@ const handleShowSpeedInfo = () => {
                 <div
                     :class="
                         cx(
-                            'grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 py-2 border-b border-black/20 items-center hover:bg-primary/30 px-3 cursor-pointer',
-                            selectedFile === item?.fileId && 'bg-primary text-white hover:bg-primary!'
+                            'grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 py-2 border-b border-border items-center hover:bg-accent px-3 cursor-pointer',
+                            selectedFile === item?.fileId && 'bg-primary/15 text-foreground hover:bg-primary/20!'
                         )
                     "
                     v-for="(item, index) in uploadfiles"
@@ -331,7 +331,7 @@ const handleShowSpeedInfo = () => {
                 >
                     <div class="flex flex-row gap-2 items-center grow md:grow-0 overflow-hidden">
                         <Button
-                            class="size-8 p-0 hover:bg-white/50"
+                            class="size-8 p-0 border border-border hover:bg-accent"
                             variant="ghost"
                             :disabled="['finish']?.includes(item?.procressType)"
                             @click="
@@ -345,10 +345,10 @@ const handleShowSpeedInfo = () => {
                                 }
                             "
                         >
-                            <LucideArrowUpFromLine class="size-4 text-green-500" v-if="item?.status === 'start'" />
-                            <LucideSquare class="size-4 text-gray-500" v-if="item?.status === 'pause'" />
-                            <LucideCircleX class="size-4 text-red-500" v-if="item?.status === 'error'" />
-                            <LucideCheckCircle class="size-4 text-green-500" v-if="item?.status === 'finish'" />
+                            <LucideArrowUpFromLine class="size-4 text-primary" v-if="item?.status === 'start'" />
+                            <LucideSquare class="size-4 text-muted-foreground" v-if="item?.status === 'pause'" />
+                            <LucideCircleX class="size-4 text-destructive" v-if="item?.status === 'error'" />
+                            <LucideCheckCircle class="size-4 text-primary" v-if="item?.status === 'finish'" />
                         </Button>
                         <div class="truncate">{{ item?.file?.name }}</div>
                     </div>
@@ -376,7 +376,7 @@ const handleShowSpeedInfo = () => {
                         {{ item?.status === 'error' ? t('page.progress.file.uploadFailedRetry') : null }}
                     </div>
                     <div class="flex flex-row gap-2 items-center col-span-3 md:col-span-1" v-if="item?.procressType === 'upload'">
-                        <div class="rounded-full bg-white/50 w-full h-2 overflow-hidden border border-white">
+                        <div class="rounded-full bg-background border border-border w-full h-2 overflow-hidden">
                             <div
                                 class="h-full bg-primary"
                                 :style="`width: ${clamp(

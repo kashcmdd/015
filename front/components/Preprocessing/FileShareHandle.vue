@@ -16,7 +16,7 @@ const props = defineProps<{
 <template>
     <VeeForm v-slot="{ values, setFieldValue }" :initialValues="{ download_nums: 1, expire_time: 1440 }">
         <div class="flex flex-col gap-3 max-h-[75vh]">
-            <h2 class="text-lg font-bold">{{ t('page.shareOptions.file.title') }}</h2>
+            <h2 class="font-display text-2xl font-normal tracking-wide">{{ t('page.shareOptions.file.title') }}</h2>
             <div class="flex flex-col gap-3 flex-1 overflow-y-auto">
                 <div class="flex flex-row items-center gap-2 text-sm">
                     <SelectField

@@ -37,7 +37,7 @@ watch(
         <div
             v-for="file in props.files"
             :key="file.id || file.file_name"
-            class="group flex min-w-0 items-center gap-2.5 rounded-lg bg-black/5 px-2.5 py-2 transition-colors hover:bg-black/10 dark:bg-white/6 dark:hover:bg-white/10"
+            class="group flex min-w-0 items-center gap-2.5 rounded-lg bg-accent/60 px-2.5 py-2 transition-colors hover:bg-accent  "
             @click="() => isMultiSelect && toggleFile(file)"
         >
             <Checkbox

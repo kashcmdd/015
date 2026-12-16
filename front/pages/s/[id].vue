@@ -60,7 +60,7 @@ const shareInfo = computed(() => {
         <div v-if="isLoading" class="flex flex-col items-center gap-3" aria-busy="true" aria-live="polite">
             <Skeleton class="h-7 w-32 rounded-md" />
             <div class="grid w-full grid-cols-1 gap-2 md:grid-cols-3">
-                <Skeleton v-for="i in 3" :key="`info-${i}`" class="h-11 rounded-xl md:h-20" />
+                <Skeleton v-for="i in 3" :key="`info-${i}`" class="h-11 rounded-lg md:h-20" />
             </div>
             <Skeleton class="h-9 w-full rounded-md" />
         </div>

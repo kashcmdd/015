@@ -32,7 +32,7 @@ const handleSubmit = async (form: FormContext<GenericObject, GenericObject>) => 
 <template>
     <VeeForm>
         <div class="flex flex-col gap-5">
-            <div class="text-xl font-bold">{{ t('page.shareView.passwall.title') }}</div>
+            <div class="font-display text-2xl font-normal tracking-wide">{{ t('page.shareView.passwall.title') }}</div>
             <InputField name="password" type="password" rules="required" :placeholder="t('page.shareView.passwall.passwordPlaceholder')" />
             <FormButton @click="handleSubmit">{{ t('btn.submit') }}</FormButton>
         </div>

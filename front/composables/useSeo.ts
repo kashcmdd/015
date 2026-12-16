@@ -41,13 +41,12 @@ const useSeo = async (props: UseSeoProps = {}) => {
         await nuxtApp.runWithContext(() => {
             useHead({
                 link: [
-                    { rel: 'icon', href: seoMeta.value?.site_icon || '/logo.webp', sizes: 'any' },
-                    // { rel: 'icon', href: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
-                    { rel: 'apple-touch-icon', sizes: '180x180', href: seoMeta.value?.site_icon || '/logo.webp' },
+                    { rel: 'icon', href: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+                    { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
                 ],
                 meta: [
                     // used on some mobile browsers
-                    { name: 'theme-color', content: '#395276' },
+                    { name: 'theme-color', content: '#070a10' },
                 ],
                 ...head,
                 title: title ? `${title} - ${siteTitle.value}` : siteTitle.value,
@@ -59,11 +58,11 @@ const useSeo = async (props: UseSeoProps = {}) => {
                 ogTitle: siteTitle.value,
                 ogDescription: siteDesc.value,
                 ogImage: {
-                    url: `${seoMeta?.value?.site_url}${seoMeta?.value?.site_icon || '/logo.webp'}`,
-                    width: 1024,
-                    height: 1024,
-                    alt: 'logo',
-                    type: getImageMimeType(seoMeta?.value?.site_icon || '/logo.webp'),
+                    url: `${seoMeta?.value?.site_url}${seoMeta?.value?.site_icon || '/logo.png'}`,
+                    width: 512,
+                    height: 512,
+                    alt: 'nitro',
+                    type: getImageMimeType(seoMeta?.value?.site_icon || '/logo.png'),
                 },
                 twitterCard: 'summary',
             })

@@ -78,7 +78,7 @@ const handleShowDelete = () => {
                 title: t('page.shareManage.deleteConfirmTitle'),
                 desc: t('page.shareManage.deleteConfirmDescription'),
                 btnLabel: t('page.shareManage.confirmDelete'),
-                btnClass: 'bg-destructive text-white hover:bg-destructive/90',
+                btnClass: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
                 onClick: () => handleDelete(hide),
             }),
     })
@@ -129,7 +129,7 @@ const shareInfo = computed(() => {
         <div v-if="isLoading" class="flex flex-col gap-3" aria-busy="true" aria-live="polite">
             <Skeleton class="h-5 w-20 rounded-md" />
             <div class="grid w-full grid-cols-1 gap-2 md:grid-cols-3">
-                <Skeleton v-for="i in 4" :key="`info-${i}`" class="h-11 rounded-xl md:h-20" />
+                <Skeleton v-for="i in 4" :key="`info-${i}`" class="h-11 rounded-lg md:h-20" />
             </div>
 
             <Skeleton class="mt-1 h-5 w-20 rounded-md" />

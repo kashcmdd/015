@@ -51,7 +51,7 @@ const handleRetranslate = async () => {
                             <Label class="text-xs">{{ t('page.result.textTranslate.sourceLanguage') }}</Label>
                             <SelectField
                                 name="source"
-                                class="bg-white/70"
+                                class="bg-card border border-border"
                                 :placeholder="t('page.result.textTranslate.sourceLanguage')"
                                 default-value="auto"
                                 :options="languageOptions"
@@ -59,7 +59,7 @@ const handleRetranslate = async () => {
                             />
                         </div>
                         <div class="flex flex-row gap-1">
-                            <Button variant="outline" class="bg-white/70" size="icon" @click="handleCopyText(values.input)">
+                            <Button variant="outline" class="bg-card border border-border" size="icon" @click="handleCopyText(values.input)">
                                 <LucideCopy class="size-4" />
                             </Button>
                         </div>
@@ -81,7 +81,7 @@ const handleRetranslate = async () => {
                                     <Label class="text-xs">{{ t('page.result.textTranslate.targetLanguage') }}</Label>
                                     <SelectField
                                         name="target"
-                                        class="bg-white/70"
+                                        class="bg-card border border-border"
                                         :placeholder="t('page.result.textTranslate.targetLanguage')"
                                         :options="languageOptions"
                                         rules="required"
@@ -92,7 +92,7 @@ const handleRetranslate = async () => {
                                 <Label class="text-xs">{{ t('page.result.textTranslate.provider') }}</Label>
                                 <SelectField
                                     name="provider"
-                                    class="bg-white/70"
+                                    class="bg-card border border-border"
                                     :placeholder="t('page.result.textTranslate.provider')"
                                     default-value="mtranslate"
                                     :options="providerOptions"
@@ -101,11 +101,11 @@ const handleRetranslate = async () => {
                             </div>
                         </div>
 
-                        <Button variant="outline" class="bg-white/70" size="icon" @click="handleCopyText(translatedText)">
+                        <Button variant="outline" class="bg-card border border-border" size="icon" @click="handleCopyText(translatedText)">
                             <LucideCopy class="size-4" />
                         </Button>
                     </div>
-                    <div class="rounded-md bg-white/50 min-h-48 p-2">
+                    <div class="rounded-md bg-card/60 border border-border min-h-48 p-2">
                         <MarkdownRender :markdown="translatedText" class="prose prose-sm max-w-none min-h-40 max-h-[30vh]" />
                     </div>
                 </div>

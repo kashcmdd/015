@@ -47,7 +47,7 @@ const handlePreview = async () => {
             <div class="flex justify-end">
                 <CopyButton :value="previewText" />
             </div>
-            <MarkdownRender :markdown="previewText" class="rounded-md bg-white/70 p-3 w-full max-w-full min-h-80 overflow-y-auto" />
+            <MarkdownRender :markdown="previewText" class="rounded-md border border-border bg-card p-4 w-full max-w-full min-h-80 overflow-y-auto" />
         </template>
     </div>
 </template>

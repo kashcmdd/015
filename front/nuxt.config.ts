@@ -5,7 +5,20 @@ import getApiBaseUrl from './lib/getApiBaseUrl'
 export default defineNuxtConfig({
     compatibilityDate: '2024-04-03',
     devtools: { enabled: true },
-    css: ['@/assets/css/main.css'],
+    app: {
+        head: {
+            htmlAttrs: { lang: 'en', class: 'dark' },
+            meta: [{ name: 'theme-color', content: '#070a10' }],
+        },
+    },
+    css: [
+        '@fontsource-variable/archivo/index.css',
+        '@fontsource-variable/spline-sans-mono/index.css',
+        '@fontsource/bodoni-moda/400.css',
+        '@fontsource/bodoni-moda/400-italic.css',
+        '@fontsource/bodoni-moda/500.css',
+        '@/assets/css/main.css',
+    ],
     modules: [
         // '@serwist/nuxt',
         '@vueuse/nuxt',

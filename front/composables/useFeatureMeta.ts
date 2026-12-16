@@ -1,7 +1,6 @@
 import { LucideShare, LucideArrowRightLeft, LucideLanguages } from '@lucide/vue'
 import useMyAppConfig from '@/composables/useMyAppConfig'
 import type { FileHandleKey, TextHandleKey } from '../components/Preprocessing/types'
-import generateRandomColors from '@/lib/generateRandomColors'
 
 export type FeatureKey = FileHandleKey | TextHandleKey
 
@@ -42,7 +41,6 @@ export function useFeatureMeta() {
     return computed(() => {
         const enabledKeys = appConfig.value?.features ?? []
         const result = allFeatureMeta(t).filter((meta) => enabledKeys.includes(meta.key) || builtInFeatureKeys.includes(meta.key))
-        const colors = generateRandomColors(result.length)
-        return result.map((meta, index) => ({ ...meta, style: { backgroundColor: colors[index] } }))
+        return result.map((meta) => ({ ...meta, style: { backgroundColor: 'rgba(134, 216, 198, 0.12)', color: '#86d8c6' } }))
     })
 }

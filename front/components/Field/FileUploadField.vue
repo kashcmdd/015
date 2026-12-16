@@ -38,8 +38,8 @@ useEventListener(document, 'paste', (evt: ClipboardEvent) => {
         <div
             :class="
                 cx(
-                    'bg-white/50 rounded-md p-2 w-full min-h-40 flex flex-col items-center justify-center border border-dashed border-black/20 cursor-pointer text-gray-500 gap-3 transition-all duration-300',
-                    isOverDropZone && '!bg-green-100/50 '
+                    'bg-card/50 rounded-md p-4 w-full min-h-44 flex flex-col items-center justify-center border border-dashed border-input cursor-pointer text-muted-foreground gap-3 transition-all duration-300 hover:border-primary/60 hover:bg-primary/5',
+                    isOverDropZone && '!border-primary !bg-primary/10'
                 )
             "
         >
@@ -48,7 +48,7 @@ useEventListener(document, 'paste', (evt: ClipboardEvent) => {
                     <div v-for="item in value" :key="item?.name" class="flex flex-col items-center justify-center relative">
                         <div class="absolute top-0 right-0">
                             <Button
-                                class="size-5 p-0 bg-red-500/20 hover:bg-red-500/60 text-red-500 hover:text-white"
+                                class="size-5 p-0 border border-border bg-card text-muted-foreground hover:border-destructive hover:text-destructive"
                                 @click="
                                     (e: any) => {
                                         e.stopPropagation()
@@ -62,7 +62,7 @@ useEventListener(document, 'paste', (evt: ClipboardEvent) => {
                         <FilePreviewView :value="item" />
                     </div>
                     <div class="flex flex-col items-center justify-center opacity-50 gap-1">
-                        <div class="size-16 flex justify-center items-center rounded-xl bg-white/80">
+                        <div class="size-16 flex justify-center items-center rounded-lg bg-card border border-border">
                             <PlusIcon class="size-7" />
                         </div>
                         <div class="mb-3">{{ t('page.upload.file.addMore') }}</div>
@@ -70,8 +70,8 @@ useEventListener(document, 'paste', (evt: ClipboardEvent) => {
                 </div>
             </template>
             <template v-else>
-                <LucideUpload class="size-10" />
-                <div class="text-sm select-none">
+                <LucideUpload class="size-9 text-primary" />
+                <div class="text-sm font-medium select-none">
                     {{ t('page.upload.file.uploadFilePlaceholder') }}
                 </div>
             </template>

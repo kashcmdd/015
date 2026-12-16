@@ -17,7 +17,7 @@ const selectedUploadfileViewMode = ref<'progress' | 'heatmap'>('progress')
 </script>
 
 <template>
-    <div class="col-span-4 flex flex-col bg-white/80 rounded-xl p-3 gap-5" v-if="selectedFile">
+    <div class="col-span-4 flex flex-col bg-card border border-border rounded-lg p-4 gap-5" v-if="selectedFile">
         <div class="flex flex-row gap-2 items-center">
             <LucideInfo class="size-4" />
             {{ t('page.progress.file.uploadDetails') }}
@@ -35,7 +35,7 @@ const selectedUploadfileViewMode = ref<'progress' | 'heatmap'>('progress')
                 {{ (selectedUploadfile?.uploadInfo?.chunkLength || 0) - (selectedUploadfileChunk?.length || 0) }}
             </div>
             <div class="col-span-3 flex flex-row justify-between items-center">
-                <div class="text-md font-bold">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                     {{ selectedUploadfileViewMode === 'progress' ? t('page.progress.file.chunkProgress') : t('page.progress.file.chunkHeatmap') }}
                 </div>
                 <Button
@@ -53,7 +53,7 @@ const selectedUploadfileViewMode = ref<'progress' | 'heatmap'>('progress')
                 </div>
                 {{ clamp(((selectedUploadfileChunk?.length || 0) / (selectedUploadfile?.uploadInfo?.chunkLength || 0)) * 100, 0, 100)?.toFixed(2) }}%
             </div>
-            <div v-if="selectedUploadfileViewMode === 'heatmap'" class="col-span-3 bg-black/5 rounded p-2">
+            <div v-if="selectedUploadfileViewMode === 'heatmap'" class="col-span-3 bg-accent/60 rounded p-2">
                 <FileUploadHeatMapView :size="12" :data="selectedUploadfile?.uploadInfo" />
             </div>
         </div>

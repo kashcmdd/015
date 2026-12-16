@@ -12,7 +12,7 @@ const { state } = useAsyncState(async () => {
 
 <template>
     <div class="flex flex-col gap-5">
-        <div class="text-xl font-bold">{{ t('page.result.qrCode.title') }}</div>
+        <div class="font-display text-2xl font-normal tracking-wide">{{ t('page.result.qrCode.title') }}</div>
         <div class="flex flex-row justify-center">
             <img :src="state" v-if="!!state" />
             <Skeleton class="size-20" v-else />

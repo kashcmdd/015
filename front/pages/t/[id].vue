@@ -54,7 +54,7 @@ watch(
     <BaseCard class="my-5 overflow-hidden">
         <div v-if="isLoadingTask" class="flex flex-col gap-3" aria-busy="true" aria-live="polite">
             <Skeleton class="h-7 w-40 rounded-md" />
-            <Skeleton class="h-36 w-full rounded-xl" />
+            <Skeleton class="h-36 w-full rounded-lg" />
         </div>
 
         <component v-else-if="renderComponent && !!data?.data" :is="renderComponent" :data="data.data" />

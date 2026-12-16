@@ -19,7 +19,7 @@ const props = defineProps<{
     <VeeForm v-slot="{ values, validate, setFieldValue }">
         <div class="flex max-h-[75vh] flex-col gap-4">
             <div class="flex flex-col gap-1">
-                <h2 class="text-lg font-bold">{{ t('page.shareOptions.imageProcess.title') }}</h2>
+                <h2 class="font-display text-2xl font-normal tracking-wide">{{ t('page.shareOptions.imageProcess.title') }}</h2>
             </div>
 
             <div class="flex min-h-0 flex-col gap-4 overflow-y-auto pr-1">

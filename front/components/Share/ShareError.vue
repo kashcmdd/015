@@ -13,9 +13,9 @@ const { t } = useI18n()
 
 <template>
     <div class="flex min-h-96 flex-col items-center justify-center gap-5 text-center">
-        <LucideLink2Off aria-hidden="true" class="size-12 text-red-500 dark:text-red-400" :stroke-width="1.5" />
+        <LucideLink2Off aria-hidden="true" class="size-12 text-destructive" :stroke-width="1.5" />
         <div class="space-y-1">
-            <h1 class="text-xl font-medium">{{ title }}</h1>
+            <h1 class="font-display text-3xl tracking-wide">{{ title }}</h1>
             <p v-if="description" class="text-sm text-muted-foreground">{{ description }}</p>
         </div>
         <div class="flex gap-2">

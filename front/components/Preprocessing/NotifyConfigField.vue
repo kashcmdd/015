@@ -110,7 +110,7 @@ const expandedAdvanced = ref<Set<number>>(new Set())
                         type="button"
                         variant="ghost"
                         size="icon"
-                        class="bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white"
+                        class="border border-border bg-card text-muted-foreground hover:border-destructive hover:text-destructive"
                         @click="
                             () => {
                                 setFieldValue(

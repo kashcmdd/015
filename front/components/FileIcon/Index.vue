@@ -42,16 +42,16 @@ const isVideo = computed(() => isFile.value && fileType.value?.startsWith('video
         <component
             :is="isImage ? ImageIcon : VideoIcon"
             :file="props?.file as File"
-            class="block max-w-full max-h-full object-contain border border-black/20 rounded"
+            class="block max-w-full max-h-full object-contain border border-border rounded"
         />
     </div>
     <div
         v-else
         :class="
             cx(
-                'flex justify-center items-center bg-white/80',
+                'flex justify-center items-center bg-card border border-border',
                 size === 'sm' && 'size-7 rounded-md',
-                size === 'md' && 'size-16 rounded-xl',
+                size === 'md' && 'size-16 rounded-lg',
                 props?.class
             )
         "
