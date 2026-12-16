@@ -5,6 +5,8 @@ This repo is the `nitro`-branded fork of upstream
 (upstream commit `db1caa7b2cdfcc9673e0793ec60326601eaf754c`).
 
 - Branch: `nitro-brand`
+- Public fork branch: <https://github.com/kashcmdd/015/tree/nitro-brand>
+  (`fork` remote in the local checkout; `origin` stays upstream `keven1024/015`)
 - Base tag: `0.17.0`
 - Deployed image tag: `015-app:0.17.0-nitro.<rev>` (see
   `~/opencode-work/homelab/stacks/015/compose.yaml`)
