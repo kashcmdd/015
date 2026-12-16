@@ -36,8 +36,8 @@ const Children = ({ drawer }: { drawer: DrawerItem }) => {
             }
         "
     >
-        <DrawerContent class="border-t border-border bg-card">
-            <div class="mx-auto w-full min-w-0 max-w-[90vw] px-5 pb-10 pt-2 sm:min-w-lg sm:max-w-[80vw]">
+        <DrawerContent>
+            <div class="mx-auto min-w-lg max-w-[80vw] pb-10 px-3">
                 <Children :drawer="item" />
             </div>
         </DrawerContent>

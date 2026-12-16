@@ -22,6 +22,6 @@ onUnmounted(() => {
 <template>
     <div v-if="thumbnailUrl" class="relative grayscale-50 overflow-hidden">
         <img :src="thumbnailUrl" class="object-contain block max-w-full max-h-full" />
-        <LucidePlay class="size-[40%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-primary-foreground" />
+        <LucidePlay class="size-[40%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white" />
     </div>
 </template>

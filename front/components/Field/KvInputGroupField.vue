@@ -88,7 +88,7 @@ const updateKey = (index: number, nextKey: string | number) => {
                 type="button"
                 variant="ghost"
                 size="icon"
-                class="border border-border bg-card text-muted-foreground hover:border-destructive hover:text-destructive"
+                class="bg-destructive/10 text-destructive hover:bg-destructive hover:text-destructive-foreground"
                 @click="() => setValue(value?.filter((_, i) => i !== index))"
             >
                 <LucideTrash class="size-4" />

@@ -29,13 +29,13 @@ const handleShowSpeedInfo = () => {
 }
 </script>
 <template>
-    <div class="rounded-lg p-3 bg-card border border-border flex flex-col gap-2 col-span-4 md:col-span-3 h-32 md:h-auto">
+    <div class="rounded-xl p-3 bg-card/80 flex flex-col gap-2 col-span-4 md:col-span-3 h-32 md:h-auto">
         <div class="flex flex-col gap-1">
-            <div @click="handleShowSpeedInfo" class="flex flex-row gap-1 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            <div @click="handleShowSpeedInfo" class="flex flex-row gap-1 items-center text-xs opacity-70">
                 {{ t('page.progress.file.totalUploadProgress') }}
                 <LucideInfo class="size-3" />
             </div>
-            <div class="font-mono text-2xl tabular-nums">
+            <div class="text-2xl font-bold">
                 {{ `${getFileSize(speedChartData[dayjs().unix() - 1]?.reduce((acc, curr) => acc + curr.value, 0) ?? 0) ?? 0}/s` }}
             </div>
         </div>

@@ -110,7 +110,7 @@ onUnmounted(() => {
 })
 </script>
 <template>
-    <div :class="['relative bg-card/60 border border-border rounded-md overflow-hidden [&_.tiptap]:h-full', props.class]">
+    <div :class="['relative bg-card/60 rounded-md overflow-hidden [&_.tiptap]:h-full', props.class]">
         <editor-content
             :editor="editor as any"
             :class="[
@@ -129,7 +129,7 @@ onUnmounted(() => {
         size="icon"
         :class="
             cx(
-                'absolute right-2 top-2 hover:bg-accent transition-all duration-300',
+                'absolute right-2 top-2 hover:bg-white/15 transition-all duration-300',
                 modelValue?.length && modelValue.length > 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'
             )
         "
@@ -139,7 +139,7 @@ onUnmounted(() => {
     </Button>
     <div
         v-if="plainText.length > 0"
-        class="absolute bottom-2 right-3 flex justify-end px-2 py-1 text-xs text-muted-foreground select-none rounded-md border border-border bg-card text-muted-foreground"
+        class="absolute bottom-2 right-3 flex justify-end px-2 py-1 text-xs text-muted-foreground select-none bg-card rounded-md"
     >
         {{
             `${wordCount.length} ${t('common.length')} · ${wordCount.characters}

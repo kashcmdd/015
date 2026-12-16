@@ -41,6 +41,6 @@ export function useFeatureMeta() {
     return computed(() => {
         const enabledKeys = appConfig.value?.features ?? []
         const result = allFeatureMeta(t).filter((meta) => enabledKeys.includes(meta.key) || builtInFeatureKeys.includes(meta.key))
-        return result.map((meta) => ({ ...meta, style: { backgroundColor: 'rgba(134, 216, 198, 0.12)', color: '#86d8c6' } }))
+        return result.map((meta) => ({ ...meta, style: { backgroundColor: 'rgba(134, 216, 198, 0.14)', color: '#86d8c6' } }))
     })
 }

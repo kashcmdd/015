@@ -60,7 +60,7 @@ const handleDownload = async (item: ImageProcessResultItem, index: number) => {
     <div class="flex flex-col gap-1">
         <header class="mb-2 flex items-center justify-between gap-4 border-b border-border px-1 pb-4">
             <div>
-                <h1 class="font-display text-2xl font-normal tracking-wide">{{ t('page.result.imageProcess.title') }}</h1>
+                <h1 class="text-lg font-semibold tracking-tight">{{ t('page.result.imageProcess.title') }}</h1>
                 <p class="mt-1 text-sm text-muted-foreground">共处理 {{ props.data.files.length }} 张图片</p>
             </div>
             <Button variant="outline" size="icon" aria-label="返回首页" title="返回首页" @click="goHome">
@@ -99,9 +99,9 @@ const handleDownload = async (item: ImageProcessResultItem, index: number) => {
                         class="rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums"
                         :class="
                             item.original && item.current.size > item.original.size
-                                ? 'bg-destructive/10 text-destructive'
+                                ? 'bg-destructive/15 text-destructive'
                                 : item.original && item.current.size < item.original.size
-                                  ? 'bg-primary/10 text-primary'
+                                  ? 'bg-primary/15 text-primary'
                                   : 'bg-muted text-muted-foreground'
                         "
                     >

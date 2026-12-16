@@ -38,7 +38,7 @@ const handleSubmit = async (form: FormContext<GenericObject, GenericObject>) => 
 <template>
     <VeeForm>
         <div class="flex flex-col gap-5">
-            <div class="font-display text-2xl font-normal tracking-wide">{{ t('page.upload.pickup.title') }}</div>
+            <div class="text-xl font-bold">{{ t('page.upload.pickup.title') }}</div>
             <PinInputField
                 name="code"
                 :rules="

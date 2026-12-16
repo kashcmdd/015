@@ -296,13 +296,13 @@ const handleShowSpeedInfo = () => {
     <BaseCard class="grid grid-cols-4 gap-5">
         <FileUploadTotalSpeedView :speedChartData="speedChartData" />
         <FileUploadTotalProgressControlView :uploadfiles="uploadfiles" />
-        <div class="col-span-4 flex flex-col bg-card border border-border rounded-lg p-3 text-md gap-5">
-            <div class="flex flex-row gap-2 items-center font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <div class="col-span-4 flex flex-col bg-card/80 rounded-xl p-3 text-md gap-5">
+            <div class="flex flex-row gap-2 items-center">
                 <LucideFolders class="size-4" />
                 {{ t('page.progress.file.fileList') }}
             </div>
             <div class="flex flex-col -mx-3 text-sm">
-                <div class="grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 border-b border-border pb-2 px-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                <div class="grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 border-b border-input pb-2 px-3">
                     <div>{{ t('page.progress.file.fileName') }}</div>
                     <div>{{ t('page.progress.file.fileSize') }}</div>
                     <div @click="handleShowSpeedInfo" class="flex flex-row gap-1 items-center">
@@ -314,8 +314,8 @@ const handleShowSpeedInfo = () => {
                 <div
                     :class="
                         cx(
-                            'grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 py-2 border-b border-border items-center hover:bg-accent px-3 cursor-pointer',
-                            selectedFile === item?.fileId && 'bg-primary/15 text-foreground hover:bg-primary/20!'
+                            'grid grid-cols-[2fr_6rem_6rem] md:grid-cols-[2fr_6rem_6rem_4fr] gap-2 py-2 border-b border-input items-center hover:bg-primary/20 px-3 cursor-pointer',
+                            selectedFile === item?.fileId && 'bg-primary text-primary-foreground hover:bg-primary!'
                         )
                     "
                     v-for="(item, index) in uploadfiles"
@@ -331,7 +331,7 @@ const handleShowSpeedInfo = () => {
                 >
                     <div class="flex flex-row gap-2 items-center grow md:grow-0 overflow-hidden">
                         <Button
-                            class="size-8 p-0 border border-border hover:bg-accent"
+                            class="size-8 p-0 hover:bg-card/60"
                             variant="ghost"
                             :disabled="['finish']?.includes(item?.procressType)"
                             @click="
@@ -376,7 +376,7 @@ const handleShowSpeedInfo = () => {
                         {{ item?.status === 'error' ? t('page.progress.file.uploadFailedRetry') : null }}
                     </div>
                     <div class="flex flex-row gap-2 items-center col-span-3 md:col-span-1" v-if="item?.procressType === 'upload'">
-                        <div class="rounded-full bg-background border border-border w-full h-2 overflow-hidden">
+                        <div class="rounded-full bg-card/60 w-full h-2 overflow-hidden border border-border">
                             <div
                                 class="h-full bg-primary"
                                 :style="`width: ${clamp(

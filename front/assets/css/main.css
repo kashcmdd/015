@@ -6,9 +6,6 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --font-display: "Bodoni Moda", "Times New Roman", serif;
-  --font-mono: "Spline Sans Mono Variable", "Spline Sans Mono", ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -65,9 +62,7 @@
   }
 }
 
-:root,
-.dark {
-  color-scheme: dark;
+:root {
   --background: #070a10;
   --foreground: #e9eef5;
   --card: #0b111b;
@@ -78,7 +73,7 @@
   --primary-foreground: #070a10;
   --secondary: #0e1724;
   --secondary-foreground: #e9eef5;
-  --muted: #0e1724;
+  --muted: #0b111b;
   --muted-foreground: #93a2b4;
   --accent: #0e1724;
   --accent-foreground: #e9eef5;
@@ -92,7 +87,42 @@
   --chart-3: #93a2b4;
   --chart-4: #f07167;
   --chart-5: #5f6f84;
-  --radius: 0.375rem;
+  --radius: 0.625rem;
+  --sidebar: #0b111b;
+  --sidebar-foreground: #e9eef5;
+  --sidebar-primary: #86d8c6;
+  --sidebar-primary-foreground: #070a10;
+  --sidebar-accent: #0e1724;
+  --sidebar-accent-foreground: #e9eef5;
+  --sidebar-border: #18222f;
+  --sidebar-ring: #d9a45c;
+}
+
+.dark {
+  --background: #070a10;
+  --foreground: #e9eef5;
+  --card: #0b111b;
+  --card-foreground: #e9eef5;
+  --popover: #0b111b;
+  --popover-foreground: #e9eef5;
+  --primary: #86d8c6;
+  --primary-foreground: #070a10;
+  --secondary: #0e1724;
+  --secondary-foreground: #e9eef5;
+  --muted: #0b111b;
+  --muted-foreground: #93a2b4;
+  --accent: #0e1724;
+  --accent-foreground: #e9eef5;
+  --destructive: #f07167;
+  --destructive-foreground: #070a10;
+  --border: #18222f;
+  --input: #2a3b50;
+  --ring: #d9a45c;
+  --chart-1: #86d8c6;
+  --chart-2: #d9a45c;
+  --chart-3: #93a2b4;
+  --chart-4: #f07167;
+  --chart-5: #5f6f84;
   --sidebar: #0b111b;
   --sidebar-foreground: #e9eef5;
   --sidebar-primary: #86d8c6;
@@ -110,28 +140,11 @@
 
   body {
     @apply bg-background text-foreground;
-    min-height: 100vh;
-    background:
-      radial-gradient(1100px 520px at 8% -10%, rgba(134, 216, 198, 0.07), transparent 60%),
-      radial-gradient(900px 420px at 96% 0%, rgba(217, 164, 92, 0.05), transparent 55%),
-      var(--background);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
   }
-
-  ::selection {
-    background: var(--primary);
-    color: var(--background);
-  }
-}
-
-* {
-  scrollbar-color: var(--input) transparent;
-  scrollbar-width: thin;
 }
 
 .tiptap p.is-editor-empty:first-child::before {
-  color: #adb5bd;
+  color: #93a2b4;
   content: attr(data-placeholder);
   float: left;
   height: 0;

@@ -59,9 +59,9 @@ const useSeo = async (props: UseSeoProps = {}) => {
                 ogDescription: siteDesc.value,
                 ogImage: {
                     url: `${seoMeta?.value?.site_url}${seoMeta?.value?.site_icon || '/logo.png'}`,
-                    width: 512,
-                    height: 512,
-                    alt: 'nitro',
+                    width: 1024,
+                    height: 1024,
+                    alt: 'logo',
                     type: getImageMimeType(seoMeta?.value?.site_icon || '/logo.png'),
                 },
                 twitterCard: 'summary',

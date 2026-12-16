@@ -89,25 +89,25 @@ watch(
         <div
             v-for="item in finalItems"
             :key="item.label"
-            class="flex min-h-14 items-center justify-between gap-1 rounded-md border border-border bg-card/60 px-3 py-2 hover:bg-accent md:flex-col md:items-start md:justify-between"
+            class="flex min-h-11 items-center justify-between gap-1 rounded-xl bg-white/5 px-3 py-2 hover:bg-white/15 md:flex-col md:items-start md:justify-between"
         >
-            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{{ item.label }}</div>
+            <div class="text-xs font-semibold">{{ item.label }}</div>
             <div class="flex flex-row md:justify-between md:w-full items-center gap-2">
                 <div v-if="item.type === 'bool'" class="flex items-center flex-1">
-                    <span class="grid size-7 place-items-center rounded-full bg-card/60 border border-border">
+                    <span class="grid size-7 place-items-center rounded-full bg-card/60">
                         <component
                             :is="item.value ? LucideCheck : LucideX"
-                            :class="cx('size-5', item.value ? 'text-primary' : 'text-destructive')"
+                            :class="cx('size-5', item.value ? 'text-primary' : 'text-muted-foreground')"
                         />
                     </span>
                 </div>
-                <div v-else-if="item.type === 'countdown'" class="flex flex-row items-center flex-1 font-mono tabular-nums">
+                <div v-else-if="item.type === 'countdown'" class="flex flex-row items-center flex-1">
                     <template v-for="(i, index) in item.value" :key="index">
                         <NumberFlow :value="i" :trend="0" :format="{ minimumIntegerDigits: 2 }" />
                         <span v-if="Number(index) < item.value.length - 1">:</span>
                     </template>
                 </div>
-                <div v-else class="text-base font-mono leading-none tabular-nums md:text-xl flex-1">
+                <div v-else class="text-base font-light leading-none tabular-nums md:text-xl flex-1">
                     {{ item.value }}
                 </div>
                 <VNodeRenderer v-if="item.handle" :vnode="item.handle" />

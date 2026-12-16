@@ -179,19 +179,19 @@ const currentChartYDomain = computed<[number, number] | undefined>(() => {
 
 <template>
     <div class="flex items-center justify-between gap-3">
-        <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">{{ t('page.about.analysis') }}</div>
-        <DateRangePicker v-model="dateRange" :options="dateRangeOptions" class="bg-card/60 border border-border" />
+        <div class="font-semibold">{{ t('page.about.analysis') }}</div>
+        <DateRangePicker v-model="dateRange" :options="dateRangeOptions" class="bg-card/60" />
     </div>
     <template v-if="isLoading">
         <div class="flex flex-row gap-2">
-            <Skeleton class="w-full h-96 rounded-lg" />
+            <Skeleton class="w-full h-96 rounded-xl" />
         </div>
     </template>
     <template v-else>
-        <div class="flex flex-col gap-2 bg-card/60 border border-border w-full rounded-md py-5">
+        <div class="flex flex-col gap-2 bg-card/60 w-full rounded-xl py-5">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-2 px-5">
                 <div
-                    :class="cx('rounded-md border border-transparent min-w-30 flex flex-col px-3 py-1.5 cursor-pointer hover:bg-accent', currentChartTab === tab.value && 'border-border bg-accent')"
+                    :class="cx('rounded-md min-w-30 flex flex-col px-3 py-1.5 cursor-pointer', currentChartTab === tab.value && 'bg-white/10')"
                     v-for="tab in chartTabs"
                     :key="tab.value"
                     @click="
@@ -200,8 +200,8 @@ const currentChartYDomain = computed<[number, number] | undefined>(() => {
                         }
                     "
                 >
-                    <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">{{ tab.label }}</div>
-                    <div class="font-mono text-lg tabular-nums">{{ tab.total }}</div>
+                    <div class="opacity-75 text-xs">{{ tab.label }}</div>
+                    <div class="text-lg font-semibold">{{ tab.total }}</div>
                 </div>
             </div>
             <ChartContainer :config="currentChartData.config" class="h-64 w-full p-5" :cursor="false">
