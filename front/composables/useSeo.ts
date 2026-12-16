@@ -43,10 +43,14 @@ const useSeo = async (props: UseSeoProps = {}) => {
                 link: [
                     { rel: 'icon', href: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
                     { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+                    { rel: 'manifest', href: '/manifest.webmanifest' },
                 ],
                 meta: [
                     // used on some mobile browsers
                     { name: 'theme-color', content: '#070a10' },
+                    { name: 'mobile-web-app-capable', content: 'yes' },
+                    { name: 'apple-mobile-web-app-capable', content: 'yes' },
+                    { name: 'apple-mobile-web-app-title', content: siteTitle.value },
                 ],
                 ...head,
                 title: title ? `${title} - ${siteTitle.value}` : siteTitle.value,
