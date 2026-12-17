@@ -40,7 +40,8 @@ sudo ~/opencode-work/homelab/scripts/rebuild-015.sh 015-app:<new-version>-nitro.
 Then update the pinned version/tag in `~/opencode-work/homelab/stacks/015/`
 (`compose.yaml`, `README.md`, `docs/host.md`), refresh
 `stacks/015/nitro-brand.patch` with
-`git diff --binary db1caa7..HEAD > ...` (replace base commit as appropriate),
+`git diff db1caa7..HEAD > ...` (replace base commit as appropriate; keep
+the patch text-only — binary assets live in the fork),
 and run:
 
 ```bash
