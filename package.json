@@ -2,7 +2,7 @@
     "name": "015",
     "version": "1.0.0",
     "private": true,
-    "description": "",
+    "description": "Self-hosted temporary file and text sharing platform",
     "scripts": {
         "dev": "concurrently -n front,backend,worker -c blue,green,yellow 'pnpm:dev:front' 'pnpm:dev:backend' 'pnpm:dev:worker'",
         "dev:front": "cd front && pnpm run dev",
