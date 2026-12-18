@@ -10,10 +10,14 @@ This repo is the `nitro`-branded fork of upstream
 - Base tag: `0.17.0`
 - Deployed image tag: `015-app:0.17.0-nitro.<rev>` (see
   `~/opencode-work/homelab/stacks/015/compose.yaml`)
-- A patch against upstream is kept at
-  `~/opencode-work/homelab/stacks/015/nitro-brand.patch` for AGPL source
-  availability / recovery. Do not lose the local branch; publish the fork or
-  share the patch if this instance is ever exposed beyond the tailnet.
+- Public deployment: <https://015.nitrocmd.app> (Cloudflare Tunnel to
+  `127.0.0.1:8101`, no Cloudflare Access; share links use this origin via
+  `site.url`). The tailnet URL `https://nitro.taild1c05c.ts.net:8472` remains
+  reachable. The fork branch above is public for AGPL source availability;
+  `~/opencode-work/homelab/stacks/015/nitro-brand.patch` remains a patch backup.
+- Public-exposure guardrails: 10 GiB upload cap (8 GiB Prometheus/health-check
+  alert), 30-day max share expiry, image conversion disabled, tailnet-verified
+  client IP via `X-Forwarded-For` from the tunnel/Docker bridge.
 
 ## Fork delta (keep small)
 

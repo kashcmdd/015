@@ -200,7 +200,7 @@ python3 scripts/nitro-share.py --expires 60 --downloads 1 ./report.pdf
 python3 scripts/nitro-share.py --base http://127.0.0.1:8101 --text "hello" --password secret
 ```
 
-`--expires` is in minutes (1–43200), `--pickup` generates a pickup code, and `--base` defaults to the deployed tailnet URL.
+`--expires` is in minutes (1–43200), `--pickup` generates a pickup code, and `--base` defaults to the public deployment (`https://015.nitrocmd.app`); pass `--base http://127.0.0.1:8101` or the tailnet URL for local checks.
 
 ## 🤝 Contributing
 

@@ -15,7 +15,7 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_BASE = "https://nitro.taild1c05c.ts.net:8472"
+DEFAULT_BASE = "https://015.nitrocmd.app"
 
 
 class Client:
